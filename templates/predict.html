@@ -1,0 +1,384 @@
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
+    integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
+    crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+    integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+    crossorigin="anonymous"></script>
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlyWise</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="../static/css/index.css" rel="stylesheet" type="text/css" />
+
+</head>
+
+<body>
+
+    <!-- cdn link of sweetalert fetched from the installation and link -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- font awesome link -->
+    <script src="https://kit.fontawesome.com/acdf160af3.js" crossorigin="anonymous"></script>
+
+    <!-- Jinja template -->
+    {% if prediction%}
+
+    <!-- fetched form sweetalert ->reciepe gallery->Custom HTML description and buttons with ARIA labels -->
+    <script>
+        Swal.fire({
+            title: "<strong>Prediction Result</strong>",
+            icon: "info",
+            html: `
+            <p>Your Predicted Salary is:<strong> Rs/-{{ prediction }}</strong>
+            <p>Note: This is a estimated value and may vary based on various factor.</p>    
+  `,
+            showCloseButton: true,
+            showCancelButton: true,
+            focusConfirm: false,
+            confirmButtonText: `
+    <i class="fa fa-thumbs-up"></i> Great!
+  `,
+            confirmButtonAriaLabel: "Thumbs up, great!",
+            cancelButtonText: `
+    <i class="fa fa-thumbs-down"></i>
+  `,
+            cancelButtonAriaLabel: "Thumbs down"
+        });
+
+
+    </script>
+
+
+    {% endif %}
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg bg-nav sticky-top">
+        <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo01"
+                aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarTogglerDemo01">
+                <a class="navbar-brand txt-brand bg-nav-font" href="#">FlyWise</a>
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link  txt-brand" aria-current="page" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link txt-brand" href="/#about">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link txt-brand" href="/#use">How To Use</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link txt-brand" href="/#faqs">FAQ's</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link txt-brand" href="/predict">Predict Price</a>
+                    </li>
+                </ul>
+                <form class="d-flex" role="search">
+                    <button class="btn btn-outline-light" type="submit">LogOut</button>
+                </form>
+
+            </div>
+        </div>
+    </nav>
+
+
+    {# Prediction Banner #}
+    <div class="card" style="border: none; border-radius: 5px;">
+        <img src="..\static\img\img3.jpg" style="width: auto; height: 400px;" class="card-img-top"
+            alt="Image of a boarding pass or airline ticket.">
+        <div class="card-img-overlay">
+            <h2 class="card-title head-2" style="text-align: center;">Your Flight Price Prediction</h2>
+            <p class="card-text para-3" style="text-align: center;">Based on your search criteria, the predicted flight
+                fare is
+                estimated to be approximately.</p>
+            <p class="card-text para-3" style="text-align: center; margin-top: 10px;">
+                This prediction is a data-driven estimate to assist you in making an informed booking decision.
+            </p>
+        </div>
+    </div>
+
+
+
+    {# Prediction Form #}
+    <div>
+        <div>
+            <div>
+                <div class="container mt-5 mb-5"
+                    style="max-width: 700px;border:2px solid #4b3935;border-radius:10px;padding:20px;">
+                    <h2 style="text-align:center;">Flight Price Prediction Form</h2>
+                    <p style="text-align:center;">Fill out the form below to get your flight price prediction.</p>
+
+                    <form action="/predict" method="post">
+
+                        <div class="form-floating mb-3">
+                            <select class="form-select" name="airline" id="airline_select">
+                                <option selected>Select Airline</option>
+                                <option value="SpiceJet">SpiceJet</option>
+                                <option value="AirAsia">AirAsia</option>
+                                <option value="Vistara">Vistara</option>
+                                <option value="GO_FIRST">GO_FIRST</option>
+                                <option value="Indigo">Indigo</option>
+                                <option value="Air_India">Air_India</option>
+                            </select>
+                            <label for="airline_select">Airline</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <select class="form-select" name="flight" id="flight_select">
+                                <option selected>Select Flight Code</option>
+
+                                <option value="SG-8709">SG-8709</option>
+                                <option value="SG-8157">SG-8157</option>
+                                <option value="SG-8169">SG-8169</option>
+                                <option value="SG-2976">SG-2976</option>
+                                <option value="SG-339">SG-339</option>
+                                <option value="SG-8803">SG-8803</option>
+                                <option value="SG-3002">SG-3002</option>
+                                <option value="SG-2277">SG-2277</option>
+                                <option value="SG-1089">SG-1089</option>
+                                <option value="SG-1061">SG-1061</option>
+                                <option value="SG-1063">SG-1063</option>
+                                <option value="SG-8483">SG-8483</option>
+
+                                <option value="I5-764">I5-764</option>
+                                <option value="I5-747">I5-747</option>
+                                <option value="I5-784">I5-784</option>
+                                <option value="I5-744">I5-744</option>
+
+                                <option value="UK-995">UK-995</option>
+                                <option value="UK-963">UK-963</option>
+                                <option value="UK-945">UK-945</option>
+                                <option value="UK-927">UK-927</option>
+                                <option value="UK-951">UK-951</option>
+                                <option value="UK-813">UK-813</option>
+                                <option value="UK-817">UK-817</option>
+                                <option value="UK-819">UK-819</option>
+                                <option value="UK-801">UK-801</option>
+                                <option value="UK-815">UK-815</option>
+                                <option value="UK-627">UK-627</option>
+                                <option value="UK-955">UK-955</option>
+                                <option value="UK-673">UK-673</option>
+                                <option value="UK-879">UK-879</option>
+                                <option value="UK-705">UK-705</option>
+                                <option value="UK-707">UK-707</option>
+                                <option value="UK-837">UK-837</option>
+                                <option value="UK-985">UK-985</option>
+                                <option value="UK-953">UK-953</option>
+                                <option value="UK-933">UK-933</option>
+                                <option value="UK-683">UK-683</option>
+                                <option value="UK-859">UK-859</option>
+                                <option value="UK-829">UK-829</option>
+                                <option value="UK-899">UK-899</option>
+                                <option value="UK-747">UK-747</option>
+                                <option value="UK-737">UK-737</option>
+                                <option value="UK-706">UK-706</option>
+                                <option value="UK-839">UK-839</option>
+                                <option value="UK-833">UK-833</option>
+                                <option value="UK-855">UK-855</option>
+
+                                <option value="G8-334">G8-334</option>
+                                <option value="G8-336">G8-336</option>
+                                <option value="G8-392">G8-392</option>
+                                <option value="G8-338">G8-338</option>
+                                <option value="G8-266">G8-266</option>
+                                <option value="G8-101">G8-101</option>
+                                <option value="G8-103">G8-103</option>
+                                <option value="G8-237">G8-237</option>
+                                <option value="G8-1404">G8-1404</option>
+                                <option value="G8-191">G8-191</option>
+                                <option value="G8-346">G8-346</option>
+                                <option value="G8-330">G8-330</option>
+                                <option value="G8-323">G8-323</option>
+                                <option value="G8-188">G8-188</option>
+                                <option value="G8-719">G8-719</option>
+                                <option value="G8-119">G8-119</option>
+                                <option value="G8-717">G8-717</option>
+                                <option value="G8-213">G8-213</option>
+                                <option value="G8-286">G8-286</option>
+                                <option value="G8-300">G8-300</option>
+                                <option value="G8-1010">G8-1010</option>
+                                <option value="G8-113">G8-113</option>
+                                <option value="G8-357">G8-357</option>
+
+                                <option value="6E-5001">6E-5001</option>
+                                <option value="6E-6202">6E-6202</option>
+                                <option value="6E-549">6E-549</option>
+                                <option value="6E-6278">6E-6278</option>
+                                <option value="6E-5328">6E-5328</option>
+                                <option value="6E-2193">6E-2193</option>
+                                <option value="6E-2168">6E-2168</option>
+                                <option value="6.00E-152">6.00E-152</option>
+                                <option value="6E-369">6E-369</option>
+                                <option value="6E-2046">6E-2046</option>
+                                <option value="6E-6722">6E-6722</option>
+                                <option value="6.00E-218">6.00E-218</option>
+                                <option value="6E-2022">6E-2022</option>
+                                <option value="6E-2154">6E-2154</option>
+                                <option value="6.00E-282">6.00E-282</option>
+                                <option value="6E-607">6E-607</option>
+                                <option value="6.00E-184">6.00E-184</option>
+                                <option value="6E-2102">6E-2102</option>
+                                <option value="6E-5018">6E-5018</option>
+                                <option value="6.00E-181">6.00E-181</option>
+                                <option value="6E-2092">6E-2092</option>
+                                <option value="6E-5063">6E-5063</option>
+                                <option value="6E-7403">6E-7403</option>
+
+                                <option value="AI-887">AI-887</option>
+                                <option value="AI-665">AI-665</option>
+                                <option value="AI-441">AI-441</option>
+                                <option value="AI-504">AI-504</option>
+                                <option value="AI-502">AI-502</option>
+                                <option value="AI-506">AI-506</option>
+                                <option value="AI-803">AI-803</option>
+                                <option value="AI-479">AI-479</option>
+                                <option value="AI-9643">AI-9643</option>
+                                <option value="AI-540">AI-540</option>
+                                <option value="AI-429">AI-429</option>
+                                <option value="AI-439">AI-439</option>
+                                <option value="AI-9645">AI-9645</option>
+                                <option value="AI-764">AI-764</option>
+                                <option value="AI-762">AI-762</option>
+                                <option value="AI-465">AI-465</option>
+                                <option value="AI-512">AI-512</option>
+                                <option value="AI-537">AI-537</option>
+                                <option value="AI-801">AI-801</option>
+                                <option value="AI-636">AI-636</option>
+                                <option value="AI-403">AI-403</option>
+                                <option value="AI-9843">AI-9843</option>
+                                <option value="AI-544">AI-544</option>
+                                <option value="AI-453">AI-453</option>
+                                <option value="AI-885">AI-885</option>
+                                <option value="AI-401">AI-401</option>
+                                <option value="AI-473">AI-473</option>
+                                <option value="AI-877">AI-877</option>
+                                <option value="AI-868">AI-868</option>
+                                <option value="AI-805">AI-805</option>
+                                <option value="AI-624">AI-624</option>
+                                <option value="AI-678">AI-678</option>
+                                <option value="AI-9887">AI-9887</option>
+                                <option value="AI-499">AI-499</option>
+                                <option value="AI-9809">AI-9809</option>
+                                <option value="AI-411">AI-411</option>
+                                <option value="AI-807">AI-807</option>
+                                <option value="AI-811">AI-811</option>
+                                <option value="AI-431">AI-431</option>
+                                <option value="AI-471">AI-471</option>
+                                <option value="AI-9911">AI-9911</option>
+                                <option value="AI-451">AI-451</option>
+                            </select>
+                            <label for="flight_select">Flight Code</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <select class="form-select" name="source_city" id="source_select">
+                                <option selected>Select Source City</option>
+                                <option value="Delhi">Delhi</option>
+                                <option value="Mumbai">Mumbai</option>
+                                <option value="Bangalore">Bangalore</option>
+                                <option value="Kolkata">Kolkata</option>
+                                <option value="Hyderabad">Hyderabad</option>
+                                <option value="Chennai">Chennai</option>
+                            </select>
+                            <label for="source_select">Source City</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <select class="form-select" name="departure_time" id="departure_time_select">
+                                <option selected>Select Departure Time</option>
+                                <option value="Evening">Evening</option>
+                                <option value="Early_Morning">Early Morning</option>
+                                <option value="Morning">Morning</option>
+                                <option value="Afternoon">Afternoon</option>
+                                <option value="Night">Night</option>
+                                <option value="Late_Night">Late Night</option>
+                            </select>
+                            <label for="departure_time_select">Departure Time</label>
+                        </div>
+
+
+                        <div class="form-floating mb-3">
+                            <select class="form-select" name="stops" id="stops_select">
+                                <option selected>Select Number of Stops</option>
+                                <option value="zero">0</option>
+                                <option value="one">1</option>
+                                <option value="two_or_more">2 or more</option>
+                            </select>
+                            <label for="stops_select">Stops</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <select class="form-select" name="arrival_time" id="arrival_time_select">
+                                <option selected>Select Arrival Time</option>
+                                <option value="Evening">Evening</option>
+                                <option value="Early_Morning">Early Morning</option>
+                                <option value="Morning">Morning</option>
+                                <option value="Afternoon">Afternoon</option>
+                                <option value="Night">Night</option>
+                                <option value="Late_Night">Late Night</option>
+                            </select>
+                            <label for="arrival_time_select">Arrival Time</label>
+                        </div>
+
+
+                        <div class="form-floating mb-3">
+                            <select class="form-select" name="destination_city" id="destination_select">
+                                <option selected>Select Destination City</option>
+                                <option value="Delhi">Delhi</option>
+                                <option value="Mumbai">Mumbai</option>
+                                <option value="Bangalore">Bangalore</option>
+                                <option value="Kolkata">Kolkata</option>
+                                <option value="Hyderabad">Hyderabad</option>
+                                <option value="Chennai">Chennai</option>
+                            </select>
+                            <label for="destination_select">Destination City</label>
+                        </div>
+
+
+                        <div class="form-floating mb-3">
+                            <select class="form-select" name="travel_class" id="class_select">
+                                <option selected>Select Travel Class</option>
+                                <option value="Economy">Economy</option>
+                                <option value="Business">Business</option>
+                            </select>
+                            <label for="class_select">Travel Class</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input type="text" name="duration" class="form-control" id="duration_input"
+                                placeholder="Duration in Hours" pattern="^\d*\.?\d+$"
+                                title="Please enter a valid number (e.g., 1, 1.5, 0.25)">
+                            <label for="duration_input">Duration (in hours)</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input type="number" name="days_left" class="form-control" id="days_left_input"
+                                placeholder="Days until departure">
+                            <label for="days_left_input">Days Left (until departure)</label>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button class="btn" style="background-color: #4b3935;color: white;" type="submit">Get
+                                Prediction</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</body>
+
+</html>

@@ -1,0 +1,320 @@
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
+    integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
+    crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+    integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+    crossorigin="anonymous"></script>
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlyWise</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="../static/css/index.css" rel="stylesheet" type="text/css" />
+
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg bg-nav sticky-top">
+        <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo01"
+                aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarTogglerDemo01">
+                <a class="navbar-brand txt-brand bg-nav-font" href="#">FlyWise</a>
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link  txt-brand" aria-current="page" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link txt-brand" href="#about">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link txt-brand" href="#use">How To Use</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link txt-brand" href="#faqs">FAQ's</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link txt-brand" href="/predict">Predict Price</a>
+                    </li>
+                </ul>
+                <ul>
+                    <li class="nav-item">
+                        <a class="nav-link txt-brand" href="/logout">LogOut</a>
+                    </li>
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Home Page  -->
+    <div>
+        <div id="carouselExampleCaptions" class="carousel slide">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active"
+                    aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1"
+                    aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2"
+                    aria-label="Slide 3"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="../static/img/img1.jpg" class="d-block w-100 img-h"
+                        alt="Airplane flying over a city at sunset.">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5 class="head-1">Smartly Predict Your Flight Fare</h5>
+                        <p class="para">Use our machine learning model to get the most accurate price prediction for
+                            your next trip.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="../static/img/img6.jpg" class="d-block w-100 img-h"
+                        alt="Person using a smartphone to book a flight.">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5 class="head-2">Book With Confidence</h5>
+                        <p class="para-1">Avoid last-minute price hikes and find the perfect time to purchase your
+                            ticket.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="../static/img/img2.jpg" class="d-block w-100 img-h"
+                        alt="A laptop screen displaying a flight search website.">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5 class="head-1">Save Time and Money</h5>
+                        <p class="para">Stop guessing! Let our powerful AI analyze the market and find the best value
+                            for your journey.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions"
+            data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions"
+            data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+
+
+    <!-- About Us -->
+    <div>
+        <div id="about" style="margin-top:50px; margin-bottom:30px;">
+            <h2 style="text-align:center;">About Our Project</h2>
+            <p style="text-align:center;">Discover how our AI helps you book smarter and save more.</p>
+        </div>
+        <div class="card mb-3" style="max-width: 100%; height: auto; border: none;">
+            <div class="row g-0"
+                style="height: 100%; border:4px solid #4b3935; background-color: #ecb761;color: black;">
+                <div class="col-md-4">
+                    <img src="../static/img/img7.jpg" class="img-fluid rounded-start" alt="...">
+                </div>
+                <div class="col-md-8">
+                    <div class="card-body">
+                        <h5 class="card-title">Our Mission: Simplifying Your Journey</h5>
+                        <p class="card-text">We built this flight price prediction tool to empower travelers like you.
+                            Our goal is to take the guesswork out of booking flights by providing accurate, data-driven
+                            insights. By analyzing a comprehensive dataset of historical flight prices, our model helps
+                            you predict the best time to book your tickets and find the lowest fares.</p>
+
+                        <h5 class="card-title mt-4">The Technology Behind the Predictions</h5>
+                        <p class="card-text">This project is a showcase of my skills in machine learning, data analysis,
+                            and full-stack web development. The prediction engine is powered by a robust Decision Tree
+                            Regressor trained on a real-world dataset. It is a practical demonstration of how a trained
+                            model can be integrated into a user-friendly web interface to solve a real-world problem.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- How To Use -->
+    <div>
+        <div id="use" style="margin-top:50px; margin-bottom:30px;">
+            <h2 style="text-align:center;">How to Use Our Tool</h2>
+            <p style="text-align:center;">Follow these simple steps to get your flight price prediction.</p>
+        </div>
+        <div id="howToUseCarousel" class="carousel slide">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#howToUseCarousel" data-bs-slide-to="0" class="active"
+                    aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#howToUseCarousel" data-bs-slide-to="1"
+                    aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#howToUseCarousel" data-bs-slide-to="2"
+                    aria-label="Slide 3"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="../static/img/banner1.jpg" class="d-block w-100 img-h1"
+                        alt="Image of a user filling out a form with flight details.">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5 class="head-3" style="font-weight: bold;">Step 1: Input Your Trip Details</h5>
+                        <p class="para-2" style="font-weight: bold;">Provide your essential flight information,
+                            including origin,
+                            destination, and departure dates. The more details you enter, the more accurate our
+                            prediction will be.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="../static/img/banner2.jpg" class="d-block w-100 img-h1"
+                        alt="Image of a button being clicked to start a process.">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5 class="head-3" style="font-weight: bold;">Step 2: Let Our AI Do the Work</h5>
+                        <p class="para-2" style="font-weight: bold;">Our AI model will process your request in seconds.
+                            It uses a
+                            robust algorithm to analyze historical data and identify price trends for your specific
+                            flight route.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="../static/img/banner3.jpg" class="d-block w-100 img-h1"
+                        alt="Image of a graph showing a price trend.">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5 class="head-3" style="font-weight: bold;">Step 3: Book Your Flight with Confidence</h5>
+                        <p class="para-2" style="font-weight: bold;">Receive a clear price prediction that empowers you
+                            to make an
+                            informed decision. Book when prices are low and save money on your next trip.</p>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#howToUseCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#howToUseCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </div>
+
+
+    <!-- FAQ's -->
+    <div>
+        <div id="faqs" style="margin-top:50px; margin-bottom:30px;">
+            <h2 style="text-align:center;">Frequently Asked Questions</h2>
+            <p style="text-align:center;">Our AI-powered tool is designed to simplify your travel booking. Here are
+                answers
+                to some of the most common questions about how it works and what you can expect.</p>
+        </div>
+        <div class="accordion accordion-flush" id="accordionFlushExample">
+            <div class="accordion-item" style="border:2px solid #4b3935;">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne"
+                        style="background-color: #f5f5dc; color: black; font-size: 1.1rem; font-weight: bold;">
+                        Why do flight prices change so often?
+                    </button>
+                </h2>
+                <div id="flush-collapseOne" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+                    <div class="accordion-body" style="background-color: #fcf7ed; color: black;">
+                        Flight prices are dynamic and fluctuate based on several factors, including market demand,
+                        seasonality, remaining seats on the flight, and how far in advance you are booking. Airlines use
+                        complex algorithms to adjust prices in real time to maximize revenue.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item" style="border:2px solid #4b3935;">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#flush-collapseTwo" aria-expanded="false" aria-controls="flush-collapseTwo"
+                        style="background-color: #f5f5dc; color: black; font-size: 1.1rem; font-weight: bold;">
+                        Is the prediction a guaranteed price?
+                    </button>
+                </h2>
+                <div id="flush-collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+                    <div class="accordion-body" style="background-color: #fcf7ed; color: black;">
+                        No, the prediction is not a guaranteed price. It is an informed estimate based on our machine
+                        learning model's analysis of historical data. Think of it as a guide to help you find a fair
+                        price
+                        and a good time to buy. Flight prices can still change after you receive your prediction.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item" style="border:2px solid #4b3935;">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#flush-collapseThree" aria-expanded="false" aria-controls="flush-collapseThree"
+                        style="background-color: #f5f5dc; color: black; font-size: 1.1rem; font-weight: bold;">
+                        What data does your model use for predictions?
+                    </button>
+                </h2>
+                <div id="flush-collapseThree" class="accordion-collapse collapse"
+                    data-bs-parent="#accordionFlushExample">
+                    <div class="accordion-body" style="background-color: #fcf7ed; color: black;">
+                        Our model uses a comprehensive dataset that includes factors like airline, journey date,
+                        departure
+                        and arrival times, number of stops, and the route taken. By learning from these historical
+                        patterns,
+                        our model can provide you with an accurate price forecast.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item" style="border:2px solid #4b3935;">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#flush-collapseFour" aria-expanded="false" aria-controls="flush-collapseFour"
+                        style="background-color: #f5f5dc; color: black; font-size: 1.1rem; font-weight: bold;">
+                        Can I predict prices for international flights?
+                    </button>
+                </h2>
+                <div id="flush-collapseFour" class="accordion-collapse collapse"
+                    data-bs-parent="#accordionFlushExample">
+                    <div class="accordion-body" style="background-color: #fcf7ed; color: black;">
+                        Yes, our tool can predict prices for both domestic and international flights. The model's
+                        accuracy
+                        will depend on the availability and quality of data for your specific route.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item" style="border:2px solid #4b3935;">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#flush-collapseFive" aria-expanded="false" aria-controls="flush-collapseFive"
+                        style="background-color: #f5f5dc; color: black; font-size: 1.1rem; font-weight: bold;">
+                        When is the best time to book a flight?
+                    </button>
+                </h2>
+                <div id="flush-collapseFive" class="accordion-collapse collapse"
+                    data-bs-parent="#accordionFlushExample">
+                    <div class="accordion-body" style="background-color: #fcf7ed; color: black;">
+                        While prices constantly change, booking between 2-3 months in advance for international flights
+                        and
+                        3-6 weeks in advance for domestic flights often yields the best prices. Our tool helps you
+                        pinpoint
+                        the best time within that window.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
+        integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
+        crossorigin="anonymous"></script>
+
+</body>
+
+</html>
